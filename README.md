@@ -1,99 +1,18 @@
-# Project 1: Governed Environment on Azure
+# Azure Fundamentals Portfolio
 
-A small, zero-cost Azure governance lab built on an Azure for Students subscription. It shows how resource groups, tags, Azure Policy, RBAC and resource locks work together to keep an environment organised and protected.
+Hands-on Azure labs built on an Azure for Students subscription while preparing for the Microsoft AZ-900 exam, after completing Metropolia's Azure Fundamentals (AAI831) course.
 
-**Skills shown:** resource organisation, tagging standards, policy enforcement (Deny), role-based access control and scope inheritance, resource locks.
-**AZ-900 domain:** Management and governance.
-**Cost:** no billable resources were deployed. Policy, tags, RBAC and locks are free.
+## Approach
+- Budget alert set before any lab
+- Low-cost or free services only; resources cleaned up after each demo
+- Each project has a README, redacted screenshots and a "what I learned" section
 
-## What I built
+## Projects
+| # | Project | AZ-900 area | Status |
+|---|---------|-------------|--------|
+| 1 | [Governed environment: tags, policy, RBAC, locks](project-1-governed-environment/) | Management and governance | Done |
+| 2 | Static website on Blob Storage | Architecture and services | Planned |
+| 3 | CloudNova migration proposal | Cloud concepts | Planned |
 
-| Step | What I did | Evidence |
-|---|---|---|
-| 1. Resource groups and tags | Created `rg-govlab-dev` and `rg-govlab-prod`, each tagged `owner`, `environment` and `project` | `project-1-02-*` |
-| 2. Azure Policy | Assigned the built-in policy "Require a tag and its value on resources" to `rg-govlab-dev` with the **Deny** effect (`environment=dev`) | `project-1-03-*`, `project-1-04-*` |
-| 3. Access control (RBAC) | Reviewed role assignments and effective access at resource group scope | `project-1-05-*` |
-| 4. Resource lock | Added a **Delete** lock to `rg-govlab-prod` and confirmed deletion is blocked | `project-1-06-*`, `project-1-07-*` |
-
-## Conventions
-
-- Resource groups: `rg-<project>-<environment>`
-- Tags: `owner=mohtashim`, `environment=dev|prod`, `project=govlab`
-- Policy assignment: `require-environment-tag-dev`
-- Lock: `lock-prod-nodelete`
-
-## Walkthrough
-
-### 1. Resource groups and tags
-Two resource groups separate dev from prod. Consistent tags make resources searchable and let cost be grouped by owner or environment later.
-
-**Tag values on the dev group**
-
-![tag values on the dev group](project-1-02-tags-dev-edit-redacted.png)
-
-**Tag values on the prod group**
-
-![tag values on the prod group](project-1-02-tags-prod-review-redacted.png)
-
-
-### 2. Azure Policy
-The policy denies any resource created in `rg-govlab-dev` unless it carries the tag `environment=dev`.
-
-**Assignment review before saving**
-
-![assignment review before saving](project-1-03-policy-assignment-review-redacted.png)
-
-**Assignment overview showing scope, definition and the Deny effect.** The "100% compliant" figure only means 0 resources have been evaluated yet.
-
-![Policy assignment overview: scope, definition and Deny effect](project-1-03-policy-assignment-redacted.png)
-
-
-**Test.** I started creating a storage account in `rg-govlab-dev` without the tag. Validation failed with the message *"Resources in rg-govlab-dev must be tagged environment=dev."*
-
-**The denial**
-
-![the denial](project-1-04-policy-denied-redacted.png)
-
-**Adding the tag `environment=dev`**
-
-![Tag environment=dev added](project-1-04a-tag-added.png)
-
-**The same wizard now passes validation**
-
-![the same wizard now passes validation](project-1-04b-validation-passed.png)
-
-
-I stopped before clicking Create, so no storage account was deployed. The two attempts used slightly different storage settings; the tag was the variable that changed the outcome.
-
-### 3. Access control (RBAC)
-Role assignments at `rg-govlab-prod` show **Owner**, inherited from the subscription, with no deny assignments. This illustrates scope and inheritance: a role assigned at a higher scope flows down to the resource groups beneath it.
-
-![IAM check access on rg-govlab-prod](project-1-05-iam-check-access.png)
-
-![Role assignments on rg-govlab-prod](project-1-05-iam-role-assignments-redacted.png)
-
-
-*Scope note: RBAC was reviewed at resource group scope. Testing with a second identity was out of scope in the student tenant.*
-
-### 4. Resource lock
-A **Delete** lock on `rg-govlab-prod` protects it from accidental removal. When I tried to delete the group, Azure refused: *"Resource group rg-govlab-prod has locks applied. Remove the locks before deleting."*
-
-![Delete lock created on rg-govlab-prod](project-1-06-lock-created-redacted.png)
-
-![Azure refuses to delete the locked resource group](project-1-07-lock-blocks-delete-redacted.png)
-
-
-## What I learned
-
-- **Tags** are metadata for organisation and cost tracking; they do not enforce anything on their own.
-- **Azure Policy** enforces rules at deployment time. The **Deny** effect blocks non-compliant resources before they exist, whereas an audit effect only reports on them.
-- **RBAC** assignments are scoped and inherited. Least privilege means granting the narrowest role at the narrowest scope that works.
-- **Resource locks** protect against accidental deletion or change regardless of role, even for an Owner, and must be removed before the protected resource can be deleted.
-
-## Cleanup
-
-The lock was removed after testing. The empty resource groups and the policy assignment cost nothing and were kept so the demo can be re-run.
-
-## Notes on screenshots
-
-Screenshots are redacted to remove email addresses, tenant names and subscription IDs.
+## About
+Mohtashim Khan. Working toward the Microsoft AZ-900 certification.
